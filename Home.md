@@ -5,4 +5,4 @@ Inspired by existing [AspNetCore.Identity.RaveDB](https://github.com/ElemarJR/As
 
 ## Contents
 Here in the wiki, you will find the following important content:
-- Instalation
+- [Initial Setup](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Initial-Setup)
