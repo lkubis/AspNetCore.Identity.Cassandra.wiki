@@ -1,7 +1,7 @@
 ## Instalation
 Run the following command from the package manager console to install Cassandra identity provider.
 ```
-Install-Package AspNetCore.Identity.Cassandra -Version 1.0.0-alpha1
+Install-Package AspNetCore.Identity.Cassandra -Version 1.0.0-alpha2
 ```
 
 ### Create your own User and Role entities
@@ -31,6 +31,7 @@ public class ApplicationRole : CassandraIdentityRole
 
 `CassandraNodes` contains collection of IP addresses of all available nodes  
 `CassandraOptions` contains information about **keyspace** and **replication** options  
+`CassandraQueryOptions` is transformed to **CqlQueryOptions**  
 ```json
 {   
     "CassandraNodes": [
@@ -42,7 +43,12 @@ public class ApplicationRole : CassandraIdentityRole
             "class": "NetworkTopologyStrategy",
             "datacenter1": "1"
         }
-    } 
+    },
+    "CassandraQueryOptions": {
+        "ConsistencyLevel": "Two",
+        "TracingEnabled": true,
+        "PageSize": 25
+    }  
 }
 ```
 
@@ -65,6 +71,7 @@ public void ConfigureServices(IServiceCollection services)
     
     // Added custom Cassandra stores
     services.AddIdentity<ApplicationUser, ApplicationRole>()
+        .AddCassandraErrorDescriber<CassandraErrorDescriber>()
         .UseCassandraStores<Cassandra.ISession>()
         .AddDefaultTokenProviders();
     
