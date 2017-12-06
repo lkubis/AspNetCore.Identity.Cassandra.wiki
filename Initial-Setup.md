@@ -1,7 +1,7 @@
 ## Instalation
 Run the following command from the package manager console to install Cassandra identity provider.
 ```
-Install-Package AspNetCore.Identity.Cassandra -Version 1.0.0-alpha2
+Install-Package AspNetCore.Identity.Cassandra -Version 1.0.0
 ```
 
 ### Create your own User and Role entities
