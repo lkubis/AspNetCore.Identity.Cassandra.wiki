@@ -42,13 +42,13 @@ public class ApplicationRole : CassandraIdentityRole
         "Replication": {
             "class": "NetworkTopologyStrategy",
             "datacenter1": "1"
-        }
-    },
-    "CassandraQueryOptions": {
-        "ConsistencyLevel": "Two",
-        "TracingEnabled": true,
-        "PageSize": 25
-    }  
+        },
+       "Query": {
+            "ConsistencyLevel": "Two",
+            "TracingEnabled": true,
+            "PageSize": 25
+       }
+    }
 }
 ```
 
