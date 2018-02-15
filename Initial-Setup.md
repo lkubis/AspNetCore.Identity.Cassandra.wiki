@@ -29,25 +29,29 @@ public class ApplicationRole : CassandraIdentityRole
 
 ### appsettings.json
 
-`CassandraNodes` contains collection of IP addresses of all available nodes  
-`CassandraOptions` contains information about **keyspace** and **replication** options  
-`CassandraQueryOptions` is transformed to **CqlQueryOptions**  
+In `Cassandra` root there are information about **keyspace** and **replication** options  
+`ContactPoints` contains collection of IP addresses of all available nodes  
+`Query` is transformed to **CqlQueryOptions**  
 ```json
 {   
-    "CassandraNodes": [
-        "127.0.0.1"
-    ], 
-    "CassandraOptions": {
+    "Cassandra": {
+        "ContactPoints": [
+            "127.0.0.1"
+        ],
+        "Credentials": {
+            "UserName": "Cassandra",
+            "Password": "Cassandra"
+        },
         "KeyspaceName": "identity",
         "Replication": {
             "class": "NetworkTopologyStrategy",
             "datacenter1": "1"
         },
-       "Query": {
-            "ConsistencyLevel": "Two",
+        "Query": {
+            "ConsistencyLevel": "One",
             "TracingEnabled": true,
             "PageSize": 25
-       }
+        }
     }
 }
 ```
@@ -62,8 +66,15 @@ public void ConfigureServices(IServiceCollection services)
     // Cassandra ISession initialization
     services.AddCassandraSession<Cassandra.ISession>(() =>
     {
+        var contactPoints = Configuration
+                    .GetSection("Cassandra:ContactPoints")
+                    .GetChildren()
+                    .Select(x => x.Value);
         var cluster = Cassandra.Cluster.Builder()
-            .AddContactPoints(Configuration.GetSection("CassandraNodes").GetChildren().Select(x => x.Value))
+            .AddContactPoints(contactPoints)
+            .WithCredentials(
+                Configuration.GetValue<string>("Cassandra:Credentials:UserName"),
+                Configuration.GetValue<string>("Cassandra:Credentials:Password"))
             .Build();
         var session = cluster.Connect();
         return session;
