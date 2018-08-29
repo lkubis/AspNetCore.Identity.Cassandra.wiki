@@ -61,7 +61,7 @@ In `Cassandra` root there are information about **keyspace** and **replication**
 public void ConfigureServices(IServiceCollection services)
 {    
     // CassandraOptions configuration
-    services.Configure<CassandraOptions>(Configuration.GetSection("CassandraOptions"));
+    services.Configure<CassandraOptions>(Configuration.GetSection("Cassandra"));
 
     // Cassandra ISession initialization
     services.AddCassandraSession<Cassandra.ISession>(() =>
