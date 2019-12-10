@@ -33,13 +33,6 @@ CREATE MATERIALIZED VIEW identity.users_by_email AS
     FROM identity.users
     WHERE normalizedemail IS NOT NULL
     PRIMARY KEY (normalizedemail, id)
-    WITH CLUSTERING ORDER BY (id ASC);
-
-CREATE MATERIALIZED VIEW identity.users_by_email AS
-    SELECT *
-    FROM identity.users
-    WHERE normalizedemail IS NOT NULL
-    PRIMARY KEY (normalizedemail, id)
     WITH CLUSTERING ORDER BY (id ASC)
 ```
 
