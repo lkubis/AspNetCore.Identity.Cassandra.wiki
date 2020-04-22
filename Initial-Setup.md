@@ -1,3 +1,6 @@
+## Warning
+> For .NET Core 2.2 and earlier versions. If you're targeting your application to .NET Core 3.1 and higher, please go to [Initial Setup v2.3.0](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Initial-Setup-v2.3.0)
+
 ## Instalation
 Run the following command from the package manager console to install Cassandra identity provider.
 ```
