@@ -6,4 +6,5 @@ Inspired by existing [AspNetCore.Identity.RaveDB](https://github.com/ElemarJR/As
 ## Contents
 Here in the wiki, you will find the following important content:
 - [Data Models](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Data-Models)
-- [Initial Setup](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Initial-Setup)
+- [Initial Setup v2.2.0](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Initial-Setup)
+- [Initial Setup v2.3.0](https://github.com/lkubis/AspNetCore.Identity.Cassandra/wiki/Initial-Setup-v2.3.0)
